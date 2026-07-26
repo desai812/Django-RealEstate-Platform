@@ -1,0 +1,104 @@
+
+{% extends "properties/base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    body{
+        background-image: url("../static/images/box26.jpg");
+        background-size: cover;
+    }
+    .login-container {
+        width: 100%;
+        max-width: 400px;
+        margin: 5% auto;
+        background: transparent;
+        padding: 20px;
+        /* background: white; */
+        border-radius: 8px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .login-container h2 {
+        text-align: center;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+    .login-container form {
+        display: flex;
+        flex-direction: column;
+    }
+    .login-container .form-group {
+        margin-bottom: 15px;
+    }
+    .login-container .form-group label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #fff;
+    }
+    .login-container .form-group input {
+        width: 95%;
+        padding: 10px;
+        border: 1px solid #1e8449;
+        border-radius: 5px;
+    }
+    .login-container .btn-login {
+        background-color: #27ae60;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    .login-container .btn-login:hover {
+        background-color: #1e8449;
+    }
+    .message{
+        color:#ff0000;
+        text-align: center;
+        font-size: larger;
+    }
+    .link-message{
+        font-weight: 600;
+        text-decoration: none;
+        color: #fff;
+    }
+    .logout-btn{
+            color: #fff;
+            font-size:larger;
+            background-color: #27ae60;
+            padding: 7px 50px;
+            border:#fff;
+            border-radius: 15px;
+            margin-left: 130px;
+        }
+        .logout-btn a{
+            color: #fff;
+            text-decoration: none;
+        }
+</style>
+
+<div class="login-container">
+    <h2>Login</h2>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+    <p class="message">Don't have an account? <a class="link-message" href="{% url 'register' %}">Register here</a></p>
+</div>
+{% endblock %}

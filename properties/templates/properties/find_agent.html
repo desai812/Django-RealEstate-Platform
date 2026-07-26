@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find an Agent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            line-height: 1.4;
+        }
+
+        /* Header Section */
+        header {
+            background-image: url('../static/images/headerimg.jpg');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            width: 100%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1rem;
+        }
+        .agent-search{
+            margin-top: 10px;
+            padding: 10px 50px;
+            border: none;
+            border-radius: 25px;
+            color: #333;
+            font-size: medium;
+        }
+        .search-container {
+            position: relative;
+            width: 40%;
+            margin: auto;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 80px;
+            top: 60%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Container for Agents */
+        .container {
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        /* Grid Layout */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px, 1fr));
+        }
+
+        /* Agent Card */
+        .agent-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .agent-card:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transform: scale(1.02);
+        }
+
+        /* Profile Image */
+        .agent-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        /* Agent Information */
+        .agent-info {
+            text-align: center;
+        }
+
+        .agent-info h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .agent-info p {
+            margin: 0.5rem 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Badge for Team */
+        .team-badge {
+            display: inline-block;
+            background-color: #f4b400;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 3px;
+            margin: 0.5rem 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .cta-buttons a {
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            color: white;
+        }
+
+        .call-btn {
+            background-color: #27ae60;
+        }
+
+        .call-btn:hover {
+            background-color: #1e8449;
+        }
+
+        .chat-btn {
+            background-color: #3498db;
+        }
+
+        .chat-btn:hover {
+            background-color: #2874a6;
+        }
+
+        .email-btn {
+            background-color: #e74c3c;
+        }
+
+        .email-btn:hover {
+            background-color: #c0392b;
+        }
+        .faq-section {
+    /* background-color: #2C3E50; */
+    background-color: #5eca8b;
+    color: #FFFFFF;
+    padding: 20px;
+    border-radius: 5px;
+}
+.faq-item {
+    margin-bottom: 15px;
+}
+.faq-question {
+    background: none;
+    color: #FFFFFF;
+    border: none;
+    text-align: left;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+    padding: 10px 0;
+    outline: none;
+}
+.faq-question:hover {
+    color:#1e8449;
+}
+.faq-answer {
+    display: none;
+    margin-top: 10px;
+    padding-left: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.faq-question.active + .faq-answer {
+    display: block;
+}
+.realtor-difference {
+    background-color: #FFFFFF;
+    padding: 20px;
+    text-align: center;
+}
+
+.realtor-difference h2 {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.realtor-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.realtor-text {
+    flex: 1;
+    max-width: 50%;
+    text-align: left;
+}
+
+.realtor-text h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.realtor-text p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.realtor-text ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.realtor-text ul li {
+    margin-bottom: 10px;
+}
+
+.realtor-text ul li a {
+    /* color: #007BFF; */
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.realtor-text ul li a:hover {
+    text-decoration: underline;
+}
+
+.realtor-image {
+    flex: 1;
+    max-width: 40%;
+}
+
+.realtor-image img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Real Estate Agents in Your City</h1>
+        <p>With a team of top-performing agents, find the best one to guide you through your property journey.</p>
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="agent-search" class="agent-search" placeholder="Search Your Liked Agents">
+        </div>
+    </header>
+
+    <div class="container">
+        {% for agent in agents %}
+        <div class="agents-grid">
+            <div class="agent-card" data-name="{{ agent.name|lower }}">
+                <img src="{{ agent.profile_picture.url }}" alt="{{ agent.name }}">
+                <div class="agent-info">
+                    <span class="team-badge">TEAM</span>
+                    <h2>{{ agent.name }}</h2>
+                    <p><strong>{{ agent.company_name }}</strong></p>
+                    <p><strong>Price Range:</strong>  ₹{{ agent.price_range }}</p>
+                    <p><strong>Sales:</strong> {{ agent.sales }}+ last 12 months</p>
+                    <p><strong>Rating:</strong> {{ agent.ratings }} ⭐</p>
+                    <p><strong>Location:</strong> {{ agent.location }}</p>
+                    <p>{{ agent.description }}</p>
+                    <div class="cta-buttons">
+                        <a href="tel:{{ agent.phone }}" class="call-btn">Call</a>
+                        <a href="https://wa.me/{{ agent.phone }}" target="_blank" class="chat-btn">Chat</a>
+                        <a href="mailto:{{ agent.email }}" class="email-btn">Email</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="realtor-difference">
+        <h2>Make sure your dreams are in trusted hands.</h2>
+        <div class="realtor-content">
+            <div class="realtor-text">
+                <h3>The DreamHomes difference</h3>
+                <p>
+                    Buying a home is the biggest investment most people will ever make, but not all real estate agents are equal. 
+                    Find out how the experience and training of a DreamHomes can help you get into your dream home.
+                </p>
+                <ul>
+                    <li><a href="#">Why use  our community?</a></li>
+                    <li><a href="#">What the Code of Ethics means for you</a></li>
+                </ul>
+            </div>
+            <div class="realtor-image">
+                <img src="../static/images/agentcall.jpg" alt="Realtor on the phone">
+            </div>
+        </div>
+    </div>
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2><hr>
+        <div class="faq-item">
+            <button class="faq-question">
+                How to find a good real estate agent near me?
+            </button>
+            <div class="faq-answer">
+                <p>
+                    You can search for a real estate agent by name or narrow your search by location. View an agent's profile to compare, read reviews, and explore current listings and past sales. Our directory can help you find a top-rated real estate agent for buying, renting, or selling your home.
+                </p>
+            </div>
+            <hr>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">How to pick a real estate agent?</button>
+            <div class="faq-answer">
+                <p>Research agent reviews, experience, and market expertise to make an informed decision.</p>
+            </div>
+        </div><hr>
+        <div class="faq-item">
+            <button class="faq-question">How to contact a real estate agent?</button>
+            <div class="faq-answer">
+                <p>You can contact agents via email, phone, or using our in-built chat feature.</p>
+            </div>
+        </div><hr>
+        <div class="faq-item">
+            <button class="faq-question">How do I leave a review for a real estate agent?</button>
+            <div class="faq-answer">
+                <p>Use our platform's review section to share your feedback on an agent's service.</p>
+            </div>
+        </div><hr>
+        <div class="faq-item">
+            <button class="faq-question">
+                What is the difference between an agent and a broker?
+            </button>
+            <div class="faq-answer">
+                <p>
+                    A real estate agent is licensed to help clients buy or sell property. A broker is a higher-level certification allowing them to own or manage a real estate firm.
+                </p>
+            </div><hr>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+        button.classList.toggle('active');
+        const answer = button.nextElementSibling;
+        if (answer.style.display === 'block') {
+            answer.style.display = 'none';
+        } else {
+            answer.style.display = 'block';
+        }
+    });
+});
+    document.getElementById("agent-search").addEventListener("input", function () {
+        let filter = this.value.toLowerCase();
+        let agents = document.querySelectorAll(".agent-card");
+
+        agents.forEach(agent => {
+            let name = agent.getAttribute("data-name");
+            if (name.includes(filter)) {
+                agent.style.display = "block";
+            } else {
+                agent.style.display = "none";
+            }
+        });
+    });
+
+
+</script>
+    
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

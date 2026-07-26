@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .property-header h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .property-header p {
+            color: #6c757d;
+            font-size: 16px;
+        }
+
+        .property-image img {
+            margin-left: 450px;
+            width: 400px;
+            height: 250px;
+            border-radius: 10px;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .property-image img.active {
+            opacity: 1;
+        }
+
+        .property-info p {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        button{
+            background-color: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 7px 20px;
+            border-radius: 15px;
+        }
+        .contact-owner a{
+            text-decoration: none;
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container property-container">
+    <!-- Success Message -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="property-image">
+        <img src="{% static 'images/house13.jpeg' %}" alt="Dream Home" class="active">
+        <img src="{% static 'images/blog-3.jpg' %}" alt="Dream Home">
+        <img src="{% static 'images/hall1.jpeg' %}" alt="Dream Home">
+        <img src="{% static 'images/property-2.jpg' %}" alt="Dream Home">
+    </div><br>
+    
+    <div class="property-header">
+        <h1>Family Homes</h1>
+        <p>Rent Price: ₹ 28000.00/month | Deposit: ₹ 15000.00</p>
+        <p>3 Bed | 4 Bath | 2 balconies downtown</p>
+        <p>Nearby : parks , fitness center ,etc.</p>
+        <p>Year Built : 1907</p>
+        <p>Garage : 1 Car | 1 Bike</p>
+        <p>Address: house no12304 ,Shobha nagar,Sat Rasta ,Solapur-413003</p>
+    </div>
+    <button class="contact-owner"><a href="{% url 'contact_owner' %}">Contact Owner</a></button>
+    <button class="contact-owner"><a href="{% url 'find_agent' %}">Email Agent</a></button>
+</div>
+
+<!-- JavaScript for Image Slider -->
+<script>
+    document.querySelectorAll('.property-image').forEach(slider => {
+        const images = slider.querySelectorAll('img');
+        let current = 0;
+        setInterval(() => {
+            images[current].classList.remove('active');
+            current = (current + 1) % images.length;
+            images[current].classList.add('active');
+        }, 2000);
+    });
+</script>
+</body>
+</html>

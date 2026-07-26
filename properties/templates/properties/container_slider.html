@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Slider</title>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Montserrat", sans-serif;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color:rgb(237, 233, 233);
+    }
+    h1{
+      color: #37b86d;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .slider-wrapper {
+      overflow: hidden;
+      margin: 0 100px 0 55px;
+    }
+    .card-list {
+      gap: 20px;
+    }
+    .card-list .card-item {
+      color: #37b86d;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      backdrop-filter: blur(20px);
+      background: #fff;
+    }
+    .card-list .card-item .property-img {
+      width: 290px;
+      height: 180px;
+      border: 1px solid #fff;
+    }
+    .card-list .card-item .property-details {
+      font-size: 1rem;
+      color: #37b86d;
+      font-weight: 500;
+      margin: 10px 0 0;
+    }
+    .card-list .card-item .msg-btn {
+      font-size: 1rem;
+      padding: 10px 25px;
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: #37b86d;
+      transition: 0.2s ease;
+      margin: 15px 0 15px;
+    }
+    .msg-btn a{
+      color: #fff;
+      text-decoration: none;
+    }
+    .card-list .card-item .msg-btn:hover {
+      background: #1e8449;
+      border: 1px solid #fff;
+      color: #fff;
+    }
+    .slider-wrapper .swiper-pagination-bullet {
+      background: #1e8449;
+      height: 15px;
+      width: 15px;
+    }
+    .slider-wrapper .swiper-slide-button {
+      color: #fff;
+      margin-top: -50px;
+      transition: 0.2s ease;
+    }
+    .slider-wrapper .swiper-slide-button:hover {
+      color: #1e8449;
+    }
+    @media (max-width:768px) {
+      .slider-wrapper {
+        margin: 0 10px 40px;
+      }
+      .slider-wrapper .swiper-slide-button {
+        display: none;
+      }
+    }
+  </style>
+  {% load static %}
+</head>
+<body>
+    <div class="container swiper">
+      <h1>Latest Properties to Your Latest Choice </h1>
+        <div class="slider-wrapper swiper-container">
+            <div class="card-list swiper-wrapper">
+                {% for property in properties %}
+                <div class="card-item swiper-slide">
+                    <!-- Display image from media -->
+                    <img src="{{ property.image.url }}" alt="Property Image" class="property-img">
+                    <h2 class="property-name">{{ property.name }}</h2>
+                    <p class="property-details">Price: {{ property.price }}</p>
+                    <p class="property-details">Beds: {{ property.beds }} &amp; Bath: {{ property.baths }}</p>
+                    <p class="property-details">Size: {{ property.size }}</p>
+                    <p class="property-details">Location: {{ property.location }}</p>
+                    <button class="msg-btn"><a  href="{% url 'find_agent' %}">Contact</a></button>
+                </div>
+                {% empty %}
+                <p>No properties found.</p>
+                {% endfor %}
+            </div>
+            <!-- Swiper Pagination and Navigation -->
+             <div class="swiper-pagination"></div>
+             <div class="swiper-slide-button swiper-button-prev"></div>
+             <div class="swiper-slide-button swiper-button-next"></div>
+        </div>
+    </div>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+     <script>
+        const swiper = new Swiper('.slider-wrapper', {
+            loop: true,
+            grabCursor: true,
+            spacebetween: 30,
+            // If we need pagination
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            // Navigation arrows
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            // Responsive breakpoints 
+            breakpoints: {
+                0: {
+                    slidesPerView: 1
+                },
+                768: {
+                    slidesPerView: 2
+                },
+                1024: {
+                    slidesPerView: 3
+                }
+            }
+        });
+     </script>
+</body>
+</html>
+

@@ -1,0 +1,402 @@
+{% block title %}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    /* Rentals Page Styles */
+    .rentals-header {
+        text-align: center;
+        padding: 20px;
+        background: #4EE2A0;
+        color: #fff;
+    }
+
+    .rentals-header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .rentals-header p {
+        font-size: 18px;
+        color: white;
+    }
+
+    /* Search Box */
+    .search-container {
+        position: relative;
+        width: 40%;
+        margin: auto;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 50px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+        font-size: 18px;
+    }
+
+    .search-box {
+        width: 90%;
+        text-align:center;
+        padding: 10px 15px 10px 40px;
+        border-radius: 25px;
+
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    /* Rental Cards */
+    .rentals-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .rental-card {
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        position: relative;
+    }
+
+    .rental-card:hover {
+        transform: scale(1.05);
+    }
+
+    /* Rental Images */
+    .rental-image-container {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .rental-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.5s ease-in-out;
+        opacity: 0;
+    }
+
+    .rental-slide:first-child {
+        opacity: 1;
+    }
+
+    .rental-details {
+        padding: 15px;
+        text-align: left;
+    }
+
+    .rental-details h3 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .rental-details p {
+        font-size: 14px;
+        color: #555;
+        margin: 5px 0;
+    }
+
+    .rental-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #d9534f;
+    }
+
+    /* Like  Icon  */
+    .rental-actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        gap: 10px;
+        z-index: 2;
+    }
+
+    .like-btn{
+        border: none;
+        padding: 8px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        font-size: 16px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .like-btn:hover{
+        transform: scale(1.1);
+    }
+
+    .liked {
+        color: red !important;
+    }
+
+    /* View Details Button */
+    .view-details-btn {
+        display: block;
+        padding: 10px 100px;
+        margin-top: 10px;
+        background: #48c37b;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        border: none;
+        transition: background 0.3s;
+        text-align: center;
+    }
+    .view-details-btn a{
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .view-details-btn:hover {
+        background-color: #1e8449;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .search-container {
+            width: 80%;
+        }
+
+        .rentals-container {
+            grid-template-columns: 1fr;
+        }
+
+        .rental-details {
+            text-align: center;
+        }
+    }
+
+
+
+        /* Overall Page Styling */
+        body {
+        font-family: Arial, sans-serif;
+        background-color: #f7f8fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Page Heading */
+    h2 {
+        text-align: center;
+        color: #1e8449;
+        margin: 20px 0;
+        font-size: 28px;
+    }
+
+    /* Container for Property Cards */
+    .property-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* Individual Property Card */
+    .property-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        overflow: hidden;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .property-card:hover {
+        transform: scale(1.03);
+    }
+
+    /* Property Image */
+    .property-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+
+    /* Property Details */
+    .property-details {
+        padding: 15px;
+    }
+
+    .property-details h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+
+    .property-details p {
+        margin: 5px 0;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .property-price {
+        font-weight: bold;
+        font-size: 18px;
+        color: #27ae60;
+    }
+
+    /* View Details Button */
+    .btn-view {
+        display: block;
+        text-align: center;
+        background: #27ae60;
+        color: white;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background 0.3s ease-in-out;
+    }
+
+    .btn-view:hover {
+        background: #1e8449;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .property-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .property-card {
+            width: 90%;
+        }
+    }
+</style>
+
+<!-- Header Section -->
+<div class="rentals-header">
+    <h1>Find Your Perfect Rental Home</h1>
+    <p>Explore a variety of rental properties available in your city.</p>
+    <div class="search-container">
+        <form method="GET" action="{% url 'rentals' %}">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" class="search-box" name="q" placeholder="Search Your Rentals Here" value="{{ query }}">
+            <button type="submit" style="display: none;"></button>
+        </form>
+    </div>
+    
+</div>
+
+<!-- Rentals Grid -->
+<div class="rentals-container">
+    {% for rental in rentals %}
+    <div class="rental-card">
+        <!-- Like & Save Buttons -->
+        <div class="rental-actions">
+            <button class="like-btn" data-id="{{ rental.id }}"><i class="fa-solid fa-heart"></i></button>
+        </div>
+
+        <div class="rental-image-container">
+            {% if rental.images.all.exists %}
+                {% for image in rental.images.all %}
+                    <img src="{{ image.image.url }}" class="rental-slide">
+                {% endfor %}
+            {% elif rental.image %}
+                <img src="{{ rental.image.url }}" class="rental-slide">
+            {% else %}
+            {% endif %}
+        </div>
+        
+        <div class="rental-details">
+            <h3>{{ rental.title }}</h3>
+            <p>{{ rental.bedrooms }} Bed, {{ rental.bathrooms }} Bath , ₹ {{ rental.price }}/month</p>
+            <p><strong>Location:</strong> {{ rental.location }}</p>
+            <p><strong>Description:</strong> {{ rental.description }}</p>
+            <button class="view-details-btn"><a  href="{% url 'rental_detail' %}">View Details</a></button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Image Slideshow on Hover
+        document.querySelectorAll(".rental-image-container").forEach(container => {
+            let images = container.querySelectorAll(".rental-slide");
+            let index = 0;
+            let interval;
+
+            function nextImage() {
+                images.forEach((img, i) => img.style.opacity = i === index ? "1" : "0");
+                index = (index + 1) % images.length;
+            }
+
+            container.addEventListener("mouseenter", function () {
+                if (images.length > 1) {
+                    interval = setInterval(nextImage, 1000);
+                }
+            });
+
+            container.addEventListener("mouseleave", function () {
+                clearInterval(interval);
+                images.forEach((img, i) => img.style.opacity = i === 0 ? "1" : "0");
+                index = 0;
+            });
+        });
+
+        // Like & Save Functionality
+        document.querySelectorAll(".like-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                this.classList.toggle("liked");
+            });
+        });
+    });
+
+
+    // liked_rentals functionality
+    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("click", function (event) {
+        if (event.target.closest(".like-btn")) {
+            let button = event.target.closest(".like-btn");
+            let rentalId = button.getAttribute("data-id");
+            let heartIcon = button.querySelector("i");
+            let likeCount = button.nextElementSibling;
+
+            fetch(`/like-rental/${rentalId}/`, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCSRFToken(),
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin"
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.liked) {
+                    heartIcon.classList.add("liked");
+                } else {
+                    heartIcon.classList.remove("liked");
+                }
+                likeCount.textContent = data.likes_count;
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    });
+
+    function getCSRFToken() {
+        return document.querySelector("[name=csrfmiddlewaretoken]")?.value || 
+               document.querySelector("meta[name='csrf-token']")?.getAttribute("content");
+    }
+});
+
+</script>
+
+{% endblock %}

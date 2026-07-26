@@ -1,0 +1,146 @@
+
+
+{% block content %}
+<style>
+    /* Page Styling */
+    .rentals-header {
+        text-align: center;
+        padding: 20px;
+        background: #4EE2A0;
+        color: white;
+    }
+
+    .rentals-header h1 {
+        font-size: 32px;
+        margin-bottom: 5px;
+    }
+
+    .rentals-header p {
+        font-size: 18px;
+    }
+
+    /* Rental Cards Grid */
+    .rentals-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* Rental Card */
+    .rental-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+        position: relative;
+    }
+
+    .rental-card:hover {
+        transform: scale(1.03);
+    }
+
+    /* Rental Image */
+    .rental-image-container {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .rental-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.5s ease-in-out;
+    }
+
+    /* Rental Details */
+    .rental-details {
+        padding: 15px;
+        text-align: left;
+    }
+
+    .rental-details h3 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .rental-details p {
+        font-size: 14px;
+        color: #555;
+        margin: 5px 0;
+    }
+
+    .rental-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #d9534f;
+    }
+
+    /* View Details Button */
+    .view-details-btn {
+        display: block;
+        padding: 10px 15px;
+        margin-top: 10px;
+        background: #48c37b;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    .view-details-btn:hover {
+        background-color: #1e8449;
+    }
+
+    /* No Rentals Message */
+    .no-liked-rentals {
+        text-align: center;
+        font-size: 20px;
+        color: #555;
+        margin-top: 50px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .liked-rentals-container {
+            grid-template-columns: 1fr;
+            padding: 10px;
+        }
+
+        .rental-card {
+            width: 100%;
+        }
+
+        .rental-details {
+            text-align: center;
+        }
+    }
+</style>
+
+<h1 class="rentals-header">You Can See Here Our Most Liked Rentals</h1>
+<div class="rentals-container">
+    {% for rental in rentals %}
+    <div class="rental-card">
+        <div class="rental-image-container">
+            <img src="{{ rental.images.first.image.url }}" class="rental-slide">
+        </div>
+        <div class="rental-details">
+            <h3>{{ rental.title }}</h3>
+            <p>{{ rental.bedrooms }} Bed, {{ rental.bathrooms }} Bath, ₹{{ rental.price }}/month</p>
+            <p><strong>Location:</strong> {{ rental.location }}</p>
+            <p><strong>Description:</strong> {{ rental.description }}</p>
+            <a  class="view-details-btn">View Details</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No liked rentals yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

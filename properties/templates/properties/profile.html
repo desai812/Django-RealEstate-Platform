@@ -1,0 +1,75 @@
+{% extends "properties/base.html" %}
+{% block content %}
+<style>
+    .profile-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .profile-container h2 {
+        color: #2c3e50;
+        font-size: 24px;
+    }
+
+    .profile-container p {
+        font-size: 16px;
+        color: #555;
+        margin: 10px 0;
+    }
+
+    .profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #4CAF50;
+        margin-top: 10px;
+    }
+
+    form {
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    form p {
+        margin-bottom: 10px;
+    }
+
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+</style>
+<div class="profile-container">
+    {% if profile.profile_picture %}
+        <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" width="150" class="profile-image">
+    {% else %}
+        <p>No profile picture uploaded.</p>
+    {% endif %}
+    <h2>Welcome, {{ user.username}}</h2>
+    <p><strong>Email:</strong> {{ profile.email_id }}</p>
+    <p><strong>Phone Number:</strong> {{ profile.phone_number|default:"Not provided" }}</p>
+
+    </div><br>
+
+    <h3>Update Profile</h3>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+{% endblock %}

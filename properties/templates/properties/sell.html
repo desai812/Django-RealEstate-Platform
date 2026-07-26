@@ -1,0 +1,153 @@
+{% extends "properties/base.html" %}
+
+{% block content %}
+<style>
+
+.screen-img{
+    /* height: 500px;  */
+    background-color:#4EE2A0;
+    color: #fff;
+}
+.screen-img h1,button{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.sell-options li{
+    list-style: disc;
+    margin: 15px 350px;
+    color:#fff;
+}
+
+button{
+    padding: 12px 30px;
+    background-color: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #1e8449;
+}
+    .head-h1{
+        text-align: center;
+        color: #1e8449;
+    }
+    /* Centering and styling the main container */
+    .property-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* Property card styling */
+    .property-card {
+        width: 350px;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .property-card:hover {
+        transform: scale(1.03);
+    }
+
+    /* Image styling */
+    .property-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    /* Card content */
+    .property-details {
+        padding: 15px;
+    }
+
+    .property-details h3 {
+        font-size: 1.2rem;
+        color: #1e8449;
+        margin-bottom: 10px;
+    }
+
+    .property-details p {
+        font-size: 0.9rem;
+        color: #333;
+        margin: 5px 0;
+    }
+
+    /* Price styling */
+    .property-price {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #27ae60;
+    }
+
+    /* Button styling */
+    .btn-view {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background-color: #27ae60;
+        color: white;
+        padding: 10px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+        transition: background 0.3s ease-in-out;
+    }
+    .btn-view a{
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .btn-view:hover {
+        background-color: #1e8449;
+    }
+</style>
+<h2 class="head-h1">Properties Posted With Trust of DreamHomes</h2>
+
+<div class="property-container">
+    {% for property in properties %}
+        <div class="property-card">
+            <img src="{{ property.image.url }}" alt="{{ property.title }}">
+            <div class="property-details">
+                <h3>{{ property.title }}</h3>
+                <p>{{ property.bedrooms }} Bed  | {{ property.bathrooms }} |  Bath |  ₹ {{ property.price }}</p>
+                <p class="property-price">Size:{{ property.size}}sqrft</p>
+                <p><strong>Location:</strong> {{ property.location }}</p>
+                <p><strong>Description:</strong> {{ property.description }}</p>
+                <button class="btn-view"><a href="{% url 'find_agent' %}">Contact Agent</a></button>
+
+            </div>
+        </div>
+    {% empty %}
+        <p style="text-align: center;">No properties available for sale.</p>
+    {% endfor %}
+</div>
+<main class="sell-page">
+    </div>
+    <div class="screen-img">
+        <h1>Why Sell with Us?</h1>
+        <section class="sell-options">
+            <ul>
+                <li>Extensive market expertise</li>
+                <li>Personalized service</li>
+                <li>Efficient transaction management</li>
+                <li>Experienced Agents</li>
+                <li>Reputation for success</li>
+                <li>Competitive Offers</li>
+                <li>Fast Closing</li>
+            </ul>
+        </section>
+        <center><a href="{% url 'post_property' %}"><button>Get Started Today..!</button></a></center>
+    </div>   
+</main>
+
+{% endblock %}

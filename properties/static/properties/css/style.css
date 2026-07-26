@@ -1,0 +1,152 @@
+body{
+    /* background-color:#18deb6; */
+    background-color:azure;
+    /* background: linear-gradient(to bottom, #18deb6, #ffffff); */
+
+}
+.outer-div{
+    height: 450px;
+    width: 900px;
+    display: flex;
+    margin-left: 90px;
+    margin-top: 50px;
+    text-align: center;
+}
+.head h1,h1{
+    /* color: #06f1c2; */
+    color: #35c480;
+}
+.textbox{
+    background-color: azure;
+    height: 440px;
+    width: 420px;
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+
+}
+.img-box{
+    margin-left: 50px;
+    height: 400px;
+    width: 350px;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    background-image: url("/static/images/screen8.jpg");
+    background-size: cover;
+}
+
+.para{
+    margin-left: 0px;
+    margin-top: 30px;
+}
+.session{
+    margin-left: 20px;
+    margin-top: 20px;
+    height: 300px;
+    width: 200px;
+    background-color: rgb(182, 238, 189);
+    display: inline-block;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+
+}
+.session:hover{
+    transform: scale(1.05);
+}
+.box1{
+    width: 280px;
+    border-top-left-radius: 30%;
+    border-top-right-radius: 30%;
+    border-bottom-left-radius: 30%;
+    border-bottom-right-radius: 30%;
+    background-image: url("/static/images/screen3.jpg");
+    background-size: cover;
+}
+.box5{
+    background-color: rgb(182, 238, 189);
+    height: 300px;
+    width: 100%;
+    text-align: center;
+}
+.outer-img{
+    margin-top: 0;
+    height: 100px;
+    width: 150px;
+    display: inline-block;
+}
+.agent-img{
+    margin-top: 0;
+    height: 100px;
+    width: 100px;
+    display: inline-block;
+}
+.outer-div, .session, .agent-img {
+    transition: all 0.8s ease;
+}
+
+.outer-div:hover {
+    transform: scale(1.05);
+}
+
+.pic1{
+    background-image: url('/static/images/profile1.jpeg');
+    background-size: cover;
+}.pic2{
+    background-image: url('/static/images/profile2.jpg');
+    background-size: cover;
+}.pic3{
+    background-image: url('/static/images/profile3.jpg');
+    background-size: cover;
+}.pic4{
+    background-image: url('/static/images/profile4.jpg');
+    background-size: cover;
+}.pic5{
+    background-image: url('/static/images/profile5.jpg');
+    background-size: cover;
+}
+.testimonials-sec{
+    /* background-color:rgb(182, 238, 189); */
+    padding: 10px;
+    color:#35c480;
+    text-align: center;
+}
+.call-action{
+    /* background-color:rgb(182, 238, 189); */
+    color:#35c480; 
+    padding: 10px;
+    text-align: center;
+}
+.call-action a{
+    color: white; 
+    text-decoration: none; 
+    background-color: #35c480;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+.call-action a:hover{
+    background-color: rgb(182, 238, 189);
+    color: #fff;
+    border: 2px solid #35c480;
+}
+.agent-img:hover {
+    transform: scale(1.1);
+    border: 2px solid #35c480;
+}
+
+@media (max-width: 768px) {
+    .outer-div {
+        flex-direction: column;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .session {
+        width: 90%;
+        margin: 10px auto;
+    }
+
+    .box5 .outer-img {
+        display: block;
+        margin: 10px auto;
+    }
+}
+
+

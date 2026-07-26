@@ -1,0 +1,102 @@
+{% block content %}
+<style>
+    .plots-header {
+        text-align: center;
+        /* background: #4EE2A0; */
+        background-image: url("../static/images/screen4.jpg");
+        background-size: cover;
+        color: white;
+        padding: 20px;
+    }
+
+    .plots-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .plot-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .plot-card:hover {
+        transform: scale(1.05);
+    }
+
+    .plot-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .plot-details {
+        padding: 15px;
+    }
+
+    .plot-details h3 {
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+
+    .plot-details p {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .plot-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #d9534f;
+    }
+
+    .view-details-btn {
+        display: block;
+        padding: 10px;
+        background: #48c37b;
+        color: white;
+        text-align: center;
+        border-radius: 4px;
+        text-decoration: none;
+        margin-top: 10px;
+        transition: background 0.3s;
+    }
+
+    .view-details-btn:hover {
+        background: #1e8449;
+    }
+
+    @media (max-width: 768px) {
+        .plots-container {
+            grid-template-columns: 1fr;
+            padding: 10px;
+        }
+    }
+</style>
+
+<div class="plots-header">
+    <h1>Structure Your  DreamHomes With Our Plots</h1>
+    <p>Don't Wait Let's start  with exploring  available plots for sale in your desired location.</p>
+</div>
+
+<div class="plots-container">
+    {% for plot in plots %}
+    <div class="plot-card">
+        <img src="{{ plot.image.url }}" alt="Plot Image">
+        <div class="plot-details">
+            <h3>{{ plot.title }}</h3>
+            <p><strong>Location:</strong> {{ plot.location }}</p>
+            <p><strong>Size:</strong> {{ plot.size }}sqft</p>
+            <p class="plot-price">₹ {{ plot.price }}Lakh</p>
+            <a href="#" class="view-details-btn">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
